@@ -172,23 +172,23 @@ export function ProjectEmbed({ media, title }: { media: ProjectMedia; title: str
           type="button"
           onClick={() => setRunning(true)}
           className={cn(
-            'absolute inset-0 flex flex-col items-center justify-center gap-3',
+            'group absolute inset-0 flex flex-col items-center justify-center gap-3',
             'transition-colors hover:bg-bg/30 focus-visible:outline-none',
             'focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-accent',
           )}
         >
           <span
             aria-hidden="true"
-            className="flex h-16 w-16 items-center justify-center rounded-full border-2 border-accent bg-bg/70 text-2xl text-accent shadow-glow"
+            className="flex h-16 w-16 items-center justify-center rounded-full bg-accent pl-1 text-2xl text-bg shadow-lg shadow-black/40 transition-transform group-hover:scale-105"
           >
             ▶
           </span>
           {/* Scrimmed, because the poster underneath is cover art with its own
               type on it and the label has to stay readable over anything. */}
-          <span className="flex max-w-[26rem] flex-col items-center gap-1 rounded-world bg-bg/75 px-4 py-3 backdrop-blur-sm">
+          <span className="flex max-w-[26rem] flex-col items-center gap-1 rounded-lg bg-bg/75 px-4 py-3 backdrop-blur-sm">
             <span className="font-display text-base font-bold text-fg">{label}</span>
             {/* Say the cost out loud rather than starting a large download silently. */}
-            <span className="text-center font-mono text-[11px] leading-relaxed text-muted">
+            <span className="text-center text-xs leading-relaxed text-muted">
               Loads the real build from itch.io — a few megabytes, so it is only fetched once you
               press play.
             </span>
@@ -260,16 +260,16 @@ export function ProjectEmbed({ media, title }: { media: ProjectMedia; title: str
         game's own HUD, and this row is inside the fullscreen element so the way
         out stays visible for anyone who does not think of Escape.
       */}
-      <div className="flex shrink-0 items-center justify-between gap-3 border-t-2 border-bg bg-surface px-2">
-        <span className="truncate font-mono text-[11px] text-muted">
+      <div className="flex shrink-0 items-center justify-between gap-3 border-t border-line bg-surface px-3">
+        <span className="truncate text-xs text-muted">
           Running from itch.io — click in to give it the keyboard.
         </span>
         <button
           type="button"
           onClick={toggleFullscreen}
           className={cn(
-            'inline-flex min-h-[44px] shrink-0 items-center px-3.5 font-mono text-xs uppercase tracking-[0.14em]',
-            'xp-bevel bg-surfaceAlt text-fg/80 transition-colors hover:bg-accent/10 hover:text-accent',
+            'my-1.5 inline-flex min-h-[34px] shrink-0 items-center rounded-md border border-line px-3 text-xs font-medium',
+            'bg-surfaceAlt text-fg/80 transition-colors hover:border-accent/60 hover:text-accent',
             'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent',
           )}
         >

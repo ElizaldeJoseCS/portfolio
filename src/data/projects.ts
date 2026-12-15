@@ -1,8 +1,8 @@
 import type { Project } from '@/types'
 
 /**
- * `track` is what the Projects page filters on: 'swe', 'game', or 'both' to
- * appear under either.
+ * Every project lives in this one array; `games` and `software` at the bottom
+ * pick and order them for the Games and Other pages.
  *
  * `details` is the long form, rendered under the summary when a card is
  * expanded — so adding depth to a project is a data edit here, never a
@@ -391,11 +391,20 @@ export const projects: Project[] = [
   },
 ]
 
-/** The order featured projects appear in on the home page. */
-export const featuredOrder: string[] = [
+const byOrder = (ids: string[]) =>
+  ids.map((id) => {
+    const project = projects.find((p) => p.id === id)
+    if (!project) throw new Error(`Unknown project id in order list: ${id}`)
+    return project
+  })
+
+/** The Games page, in this order. */
+export const games: Project[] = byOrder([
   'jump-the-gun',
   'cloudy-critters',
   'shellscape',
-  'robinhood-bot',
-  'dailycodeforce',
-]
+  'one-tap-cook',
+])
+
+/** Software projects on the Other page, in this order. */
+export const software: Project[] = byOrder(['dailycodeforce', 'robinhood-bot', 'kurtcobot'])

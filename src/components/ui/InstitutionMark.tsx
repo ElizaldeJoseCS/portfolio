@@ -65,7 +65,7 @@ export function InstitutionMark({
       {labelled && <span className="sr-only">{logo.alt}</span>}
       <span
         aria-hidden="true"
-        className="flex h-10 min-w-[2.5rem] items-center justify-center rounded-lg border border-line/70 bg-bg/60 px-2 font-display text-[11px] font-bold tracking-tight text-fg/75"
+        className="flex h-10 min-w-[2.5rem] items-center justify-center rounded-lg border border-line bg-surface px-2 font-display text-[11px] font-bold tracking-tight text-fg/75"
       >
         {logo.short}
       </span>

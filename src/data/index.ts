@@ -1,5 +1,5 @@
 export { profile } from './profile'
-export { projects, featuredOrder } from './projects'
+export { projects, games, software } from './projects'
 export { experience } from './experience'
 export { publications } from './publications'
 export { skills } from './skills'

@@ -1,45 +1,41 @@
-import { BrowserRouter, Route, Routes } from 'react-router-dom'
+import { BrowserRouter, Navigate, Route, Routes } from 'react-router-dom'
 import { SiteShell } from '@/components/SiteShell'
-import { HomePage } from '@/pages/HomePage'
+import { GamesPage } from '@/pages/GamesPage'
 import { AboutPage } from '@/pages/AboutPage'
-import { ProjectsPage } from '@/pages/ProjectsPage'
-import { ExperiencePage } from '@/pages/ExperiencePage'
-import { ContactPage } from '@/pages/ContactPage'
+import { OtherPage } from '@/pages/OtherPage'
+import { ResumePage } from '@/pages/ResumePage'
 import { NotFoundPage } from '@/pages/NotFoundPage'
 
 /**
- * Five pages inside one window.
+ * Four pages. Games is the index route: there is no separate home page.
  *
- * `BrowserRouter` rather than a hash router because the host already rewrites
- * every unmatched path to index.html and serves clean URLs (see vercel.json) —
- * so /projects is a real, linkable, crawlable address rather than
- * /#/projects.
- *
- * No lazy routes: the whole site is a few kilobytes of JSX over data that is
- * already in the main bundle, and code-splitting five pages that size buys a
- * request per navigation and saves nothing worth having.
+ * The old paths from the previous version of the site redirect to where their
+ * content lives now, so links already out in the world keep working. The hosts
+ * also redirect them server-side (vercel.json, netlify.toml); these cover
+ * client-side navigation and local dev.
  */
 export default function App() {
   return (
     <BrowserRouter>
-      {/*
-        The skip link sits outside the shell so it is the first focusable thing
-        in the document, ahead of the window chrome.
-      */}
       <a
         href="#main"
-        className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[100] focus:bg-accent focus:px-4 focus:py-3 focus:font-display focus:text-bg"
+        className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[100] focus:rounded-md focus:bg-accent focus:px-4 focus:py-3 focus:text-bg"
       >
         Skip to content
       </a>
 
       <Routes>
         <Route element={<SiteShell />}>
-          <Route index element={<HomePage />} />
+          <Route index element={<GamesPage />} />
           <Route path="about" element={<AboutPage />} />
-          <Route path="projects" element={<ProjectsPage />} />
-          <Route path="experience" element={<ExperiencePage />} />
-          <Route path="contact" element={<ContactPage />} />
+          <Route path="other" element={<OtherPage />} />
+          <Route path="resume" element={<ResumePage />} />
+
+          <Route path="games" element={<Navigate to="/" replace />} />
+          <Route path="projects" element={<Navigate to="/other" replace />} />
+          <Route path="experience" element={<Navigate to="/about" replace />} />
+          <Route path="contact" element={<Navigate to="/about" replace />} />
+
           <Route path="*" element={<NotFoundPage />} />
         </Route>
       </Routes>

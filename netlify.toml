@@ -11,6 +11,29 @@
 # with an actual 404 status — which a catch-all to index.html cannot do, since
 # it answers 200 for pages that do not exist.
 
+
+# Pages from the previous version of the site, sent to where their content
+# lives now.
+[[redirects]]
+  from = "/projects"
+  to = "/other"
+  status = 301
+
+[[redirects]]
+  from = "/experience"
+  to = "/about"
+  status = 301
+
+[[redirects]]
+  from = "/contact"
+  to = "/about"
+  status = 301
+
+[[redirects]]
+  from = "/games"
+  to = "/"
+  status = 301
+
 # Vite's own output. Every filename here carries a content hash, so it can be
 # cached forever — a change ships under a new name.
 [[headers]]
