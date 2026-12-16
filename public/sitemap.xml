@@ -29,48 +29,6 @@
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://joseelizalde.dev/games/jump-the-gun</loc>
-    <lastmod>2026-12-15</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.9</priority>
-  </url>
-  <url>
-    <loc>https://joseelizalde.dev/games/cloudy-critters</loc>
-    <lastmod>2026-12-15</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.9</priority>
-  </url>
-  <url>
-    <loc>https://joseelizalde.dev/games/shellscape</loc>
-    <lastmod>2026-12-15</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.9</priority>
-  </url>
-  <url>
-    <loc>https://joseelizalde.dev/games/one-tap-cook</loc>
-    <lastmod>2026-12-15</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.9</priority>
-  </url>
-  <url>
-    <loc>https://joseelizalde.dev/other/dailycodeforce</loc>
-    <lastmod>2026-12-15</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://joseelizalde.dev/other/robinhood-bot</loc>
-    <lastmod>2026-12-15</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://joseelizalde.dev/other/kurtcobot</loc>
-    <lastmod>2026-12-15</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
     <loc>https://joseelizalde.dev/assets/paper-chi26-beyond-riding.pdf</loc>
     <lastmod>2026-12-15</lastmod>
     <changefreq>yearly</changefreq>

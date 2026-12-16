@@ -1,7 +1,7 @@
 import { useEffect, useLayoutEffect, useRef } from 'react'
 import { Link, NavLink, Outlet, useLocation, useNavigationType } from 'react-router-dom'
 import { profile } from '@/data'
-import { pageFor, PAGES, projectFor } from '@/lib/nav'
+import { pageFor, PAGES } from '@/lib/nav'
 import { cn } from '@/lib/cn'
 import { Backdrop } from './Backdrop'
 import { Footer } from './Footer'
@@ -18,7 +18,7 @@ const NOT_FOUND_META = {
  */
 export function SiteShell() {
   const { pathname } = useLocation()
-  const meta = pageFor(pathname) ?? projectFor(pathname) ?? NOT_FOUND_META
+  const meta = pageFor(pathname) ?? NOT_FOUND_META
 
   /*
     Each route ships its own HTML file with the right head tags already in it

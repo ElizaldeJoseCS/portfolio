@@ -1,5 +1,4 @@
-import { games, software } from '../data/projects'
-import type { NavPage, Project } from '../types'
+import type { NavPage } from '../types'
 
 /**
  * The site, as data.
@@ -44,26 +43,3 @@ export const PAGES: NavPage[] = [
 
 export const pageFor = (pathname: string): NavPage | undefined =>
   PAGES.find((p) => p.path === pathname)
-
-/*
-  Every game and software project also has a page of its own, the way an
-  itch.io game does: /games/<id> and /other/<id>. The cover grids link to them.
-*/
-
-export const projectPath = (project: Project) =>
-  `${project.track.includes('game') ? '/games' : '/other'}/${project.id}`
-
-export interface ProjectPage {
-  path: string
-  title: string
-  description: string
-}
-
-export const PROJECT_PAGES: ProjectPage[] = [...games, ...software].map((project) => ({
-  path: projectPath(project),
-  title: `${project.title} — Jose Elizalde`,
-  description: project.tagline,
-}))
-
-export const projectFor = (pathname: string): ProjectPage | undefined =>
-  PROJECT_PAGES.find((p) => p.path === pathname.replace(/\/$/, ''))
