@@ -18,7 +18,7 @@ export function SectionHeading({
     <div className={cn('mb-6', className)}>
       <Tag
         className={cn(
-          'font-bold text-fg',
+          'font-bold text-accent',
           level === 'h1' ? 'text-3xl sm:text-4xl' : 'text-2xl sm:text-3xl',
         )}
       >

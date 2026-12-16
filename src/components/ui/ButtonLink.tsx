@@ -27,10 +27,10 @@ export function ButtonLink({
       {...(external ? { target: '_blank', rel: 'noreferrer noopener' } : {})}
       {...(download ? { download: '' } : {})}
       className={cn(
-        'inline-flex min-h-[40px] items-center gap-1.5 rounded-lg px-4 text-sm font-medium transition-colors',
+        'inline-flex min-h-[40px] items-center gap-1.5 rounded px-4 text-sm font-bold transition-colors',
         variant === 'primary'
-          ? 'bg-accent text-bg hover:bg-accent/85'
-          : 'border border-line bg-surface text-fg hover:border-accent/60 hover:text-accent',
+          ? 'bg-accent text-bg hover:bg-leaf'
+          : 'bg-surfaceAlt text-accent hover:text-leaf',
         className,
       )}
     >

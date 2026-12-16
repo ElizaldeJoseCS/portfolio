@@ -5,7 +5,7 @@ import { SocialIcon } from './ui'
 export function Footer() {
   return (
     <footer className="border-t border-line/70">
-      <div className="mx-auto flex w-full max-w-6xl flex-col gap-4 px-5 py-8 sm:px-8 md:flex-row md:items-center md:justify-between">
+      <div className="mx-auto flex w-full max-w-5xl flex-col gap-4 px-5 py-8 sm:px-8 md:flex-row md:items-center md:justify-between">
         <p className="text-sm text-muted">
           © {new Date().getFullYear()} {profile.name}
         </p>

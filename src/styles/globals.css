@@ -6,27 +6,81 @@
   The palette, and the only place in the codebase a colour value is written.
   Tailwind maps every colour utility onto these (see tailwind.config.js).
 
-  A quiet near-black ground with one warm accent. The games carry the colour;
-  the site stays out of their way.
+  Lifted from the itch.io page theme so the two read as one place: a black
+  ground, mint titles and links, a dark-green genre line and green tags.
 */
 :root {
-  --c-bg: 12 12 14;
-  --c-surface: 21 21 25;
-  --c-surface-alt: 30 30 36;
-  --c-fg: 236 236 240;
-  --c-muted: 152 152 164;
-  --c-accent: 255 112 67;
-  --c-line: 46 46 54;
+  --c-bg: 0 0 0;
+  --c-surface: 17 17 17;
+  --c-surface-alt: 38 38 38;
+  --c-fg: 225 225 225;
+  --c-muted: 150 150 150;
+  --c-accent: 191 245 200;
+  --c-leaf: 96 196 80;
+  --c-moss: 52 112 46;
+  --c-line: 44 44 44;
 
-  --font-display: 'Space Grotesk', system-ui, sans-serif;
-  --font-body: 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  /*
+    Honk (headings) and Nabla (the link row under the banner) are colour
+    fonts: their glyphs carry their own palettes, so they ignore the text
+    colour and are recoloured by the palettes below. Passero One is the body
+    face. None has a bold, so font-synthesis is off rather than letting the
+    browser smear one.
+  */
+  --font-display: 'Honk', system-ui, sans-serif;
+  --font-nav: 'Nabla', system-ui, sans-serif;
+  --font-body: 'Passero One', system-ui, sans-serif;
   --font-mono: ui-monospace, SFMono-Regular, Menlo, monospace;
 
   color-scheme: dark;
 }
 
+/*
+  The two colour fonts, recoloured green. Each numbered slot paints one part
+  of the letters; edit a hex value to tune it.
+
+  Nabla (link row): 8 = top faces, 7 and 6 = front faces, 1, 3 and 9 = sides.
+*/
+@font-palette-values --nabla-green {
+  font-family: Nabla;
+  override-colors:
+    0 #c8f9b4,
+    1 #2e7d2a,
+    2 #5ccf52,
+    3 #3c9f37,
+    4 #dcffcf,
+    5 #4cbf45,
+    6 #7fe06e,
+    7 #9ff58a,
+    8 #e9ffe0,
+    9 #1d521c;
+}
+
+/* Honk (headings): 0 = drop shadow, 1 = outline, 2–9 = top to bottom. */
+@font-palette-values --honk-green {
+  font-family: Honk;
+  override-colors:
+    0 #0f3410,
+    1 #1d521c,
+    2 #f0ffe8,
+    3 #dcffcf,
+    4 #c8f9b4,
+    5 #9ff58a,
+    6 #7fe06e,
+    7 #5ccf52,
+    8 #4cbf45,
+    9 #3c9f37;
+}
+
+/* The link row under the banner. */
+.font-nav {
+  font-family: var(--font-nav);
+  font-palette: --nabla-green;
+}
+
 @layer base {
   html {
+    font-synthesis: none;
     scroll-behavior: smooth;
     scroll-padding-top: 5rem;
     -webkit-text-size-adjust: 100%;
@@ -50,7 +104,8 @@
   h2,
   h3,
   h4 {
-    @apply font-display tracking-tight;
+    @apply font-display font-normal;
+    font-palette: --honk-green;
     text-wrap: balance;
   }
 
@@ -82,6 +137,23 @@
 
 .page-enter {
   animation: page-enter 220ms ease-out both;
+}
+
+/* A slow twinkle on the background stars. Off under reduced motion, below. */
+@keyframes twinkle {
+  0%,
+  100% {
+    transform: scale(1);
+    filter: brightness(1);
+  }
+  50% {
+    transform: scale(0.6);
+    filter: brightness(0.6);
+  }
+}
+
+.backdrop-star {
+  animation: twinkle 6s ease-in-out infinite;
 }
 
 @media (prefers-reduced-motion: reduce) {

@@ -3,8 +3,9 @@ import react from '@vitejs/plugin-react'
 import compression from 'vite-plugin-compression'
 import { visualizer } from 'rollup-plugin-visualizer'
 import { fileURLToPath, URL } from 'node:url'
-import { readFileSync, writeFileSync } from 'node:fs'
-import { PAGES } from './src/lib/nav'
+import { mkdirSync, readFileSync, writeFileSync } from 'node:fs'
+import { dirname } from 'node:path'
+import { PAGES, PROJECT_PAGES } from './src/lib/nav'
 import { siteMeta } from './src/data/site'
 
 const escapeAttr = (value: string) =>
@@ -52,9 +53,11 @@ function staticRoutes(): Plugin {
       const indexPath = `${outDir}/index.html`
       const shell = readFileSync(indexPath, 'utf8')
 
-      for (const page of PAGES) {
+      // Project pages are nested (games/<id>.html), so make the folder first.
+      for (const page of [...PAGES, ...PROJECT_PAGES]) {
         if (page.path === '/') continue
         const name = page.path.replace(/^\//, '')
+        mkdirSync(dirname(`${outDir}/${name}.html`), { recursive: true })
         writeFileSync(
           `${outDir}/${name}.html`,
           withMeta(shell, page.title, page.description, `${siteMeta.url}${page.path}`),

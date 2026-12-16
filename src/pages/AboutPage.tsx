@@ -28,7 +28,7 @@ export function AboutPage() {
           />
         )}
         <div className="min-w-0">
-          <h1 className="text-3xl font-bold text-fg sm:text-4xl">About</h1>
+          <h1 className="text-3xl font-bold text-accent sm:text-4xl">about</h1>
           <p className="mt-3 text-lg text-fg/85">{profile.tagline}</p>
           <div className="mt-6 max-w-3xl space-y-4 leading-relaxed text-muted">
             {profile.bio.map((paragraph, i) => (
@@ -41,7 +41,7 @@ export function AboutPage() {
 
       {profile.today && (
         <section aria-labelledby="now" className="mt-14 rounded-xl border border-line bg-surface p-5 sm:p-6">
-          <h2 id="now" className="text-sm font-semibold uppercase tracking-wider text-accent">
+          <h2 id="now" className="font-bold text-leaf">
             Right now
           </h2>
           <p className="mt-2 max-w-3xl leading-relaxed text-fg/85">{profile.today}</p>
@@ -49,27 +49,27 @@ export function AboutPage() {
       )}
 
       <section aria-labelledby="experience" className="mt-16">
-        <h2 id="experience" className="mb-6 text-2xl font-bold text-fg">
+        <h2 id="experience" className="mb-6 text-2xl font-bold text-accent">
           Experience
         </h2>
         <Timeline entries={work} />
       </section>
 
       <section aria-labelledby="education" className="mt-16">
-        <h2 id="education" className="mb-6 text-2xl font-bold text-fg">
+        <h2 id="education" className="mb-6 text-2xl font-bold text-accent">
           Education
         </h2>
         <Timeline entries={education} />
       </section>
 
       <section aria-labelledby="skills" className="mt-16">
-        <h2 id="skills" className="mb-6 text-2xl font-bold text-fg">
+        <h2 id="skills" className="mb-6 text-2xl font-bold text-accent">
           Skills
         </h2>
         <dl className="grid gap-x-10 gap-y-6 sm:grid-cols-2">
           {skills.map((group) => (
             <div key={group.category}>
-              <dt className="mb-2 text-sm font-semibold uppercase tracking-wider text-fg/70">
+              <dt className="mb-2 text-moss">
                 {group.category}
               </dt>
               <dd>
@@ -88,7 +88,7 @@ export function AboutPage() {
 
       {profile.interests && profile.interests.length > 0 && (
         <section aria-labelledby="interests" className="mt-16">
-          <h2 id="interests" className="mb-4 text-2xl font-bold text-fg">
+          <h2 id="interests" className="mb-4 text-2xl font-bold text-accent">
             Interests
           </h2>
           <ul className="flex flex-wrap gap-1.5">
@@ -113,7 +113,7 @@ function Timeline({ entries }: { entries: ExperienceEntry[] }) {
             {entry.logo && <InstitutionMark logo={entry.logo} className="hidden sm:block" />}
             <div className="min-w-0 flex-1">
               <div className="flex flex-col gap-x-4 gap-y-1 sm:flex-row sm:items-baseline sm:justify-between">
-                <h3 className="text-lg font-bold text-fg">{entry.role}</h3>
+                <h3 className="text-lg font-bold text-accent">{entry.role}</h3>
                 <p className="shrink-0 text-sm text-muted">
                   {formatMonth(entry.start)} – {formatMonth(entry.end)}
                 </p>

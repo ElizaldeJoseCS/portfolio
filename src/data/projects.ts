@@ -1,4 +1,4 @@
-import type { Project } from '@/types'
+import type { Project } from '../types'
 
 /**
  * Every project lives in this one array; `games` and `software` at the bottom
@@ -14,6 +14,7 @@ export const projects: Project[] = [
     id: 'dailycodeforce',
     title: 'DailyCodeforce',
     tagline: 'Four fresh Codeforces problems a day, with LeetCode-style editorials.',
+    genre: 'Web app',
     description:
       'A daily competitive-programming trainer. Every day it pulls four Codeforces problems, one per difficulty tier, and pairs each with a generated editorial written in the LeetCode style which is in the format of intuition, approach, complexity analysis and C++ reference code. Editorials stay hidden behind an Answer tab so you actually attempt the problem first. The same functionality is exposed through a Discord bot written in Go.',
     status: 'Live — self-hosted on a DigitalOcean droplet behind Nginx',
@@ -77,6 +78,7 @@ export const projects: Project[] = [
     id: 'robinhood-bot',
     title: 'Robinhood Portfolio Bot',
     tagline: 'A Discord bot that checks on my stock portfolio and suggests stocks to look at.',
+    genre: 'Discord bot',
     description:
       'A bot in my Discord server that keeps an eye on my Robinhood investing account. Type a command and it tells you how the account is doing right now, or which five stocks currently look most promising. It also posts a portfolio update on its own from a timer. It runs on a virtual private server hosted by DigitalOcean, so it works even when my computer is off.',
     status: 'Live, running 24/7 on a rented server',
@@ -127,6 +129,7 @@ export const projects: Project[] = [
     id: 'kurtcobot',
     title: 'KurtCobot',
     tagline: 'Embedded C++ on an Arduino that plays programmed music from raw PWM.',
+    genre: 'Embedded',
     description:
       'An embedded C++ application on an Arduino that performs the Nirvana song "Come As You Are" which the notes are hardcoded into the Arduino program using a header file named pitch.h that has all the possible notes that can be played by the speaker attached to the Arduino.',
     status: 'Complete — built on breadboard, then soldered',
@@ -179,6 +182,7 @@ export const projects: Project[] = [
     id: 'shellscape',
     title: 'Shellscape',
     tagline: 'Possess the guards who made you, and walk out of the lab wearing them.',
+    genre: 'Action',
     description:
       'A game-jam action game built for Club Club Jam Jam with a team of five UCLA students, finished and submitted inside the jam window. You play a test subject with no shell of its own: the only way out of the secret lab that made you is to take the guards apart and wear them. You hop bodies to borrow their weapons and get through rooms you cannot survive on your own. Shipped as an HTML5 build playable in the browser.',
     status: 'Released — playable in the browser',
@@ -275,6 +279,7 @@ export const projects: Project[] = [
     id: 'jump-the-gun',
     title: 'Jump the Gun',
     tagline: 'A first-person action shooter about a father going after his old mob boss.',
+    genre: 'Action',
     description:
       "A single-player first-person action shooter in development at UCLA ACM Studio SRS, where I am Game Director. The narrative follows a father tearing through his former mob boss’s organisation to get his kidnapped daughter back, and the combat is built to match that. It's adrenaline inducing close and fast combat. I lead the design and coordinate implementation across the team, and I wrote the custom physics-based movement controller in C#, replacing Unity’s built-in character controller with hand-written movement and collision logic so the movement felt more unique and smooth. The team works through Git branching and pull requests so several people can land gameplay features in parallel. Still in active development.",
     status: 'In active development at UCLA ACM Studio SRS',
@@ -326,6 +331,7 @@ export const projects: Project[] = [
     id: 'cloudy-critters',
     title: 'Cloudy Critters',
     tagline: 'Build the best zoo on an island floating in the clouds, one card at a time.',
+    genre: 'Strategy',
     description:
       'A zoo-building game in development with team Black Belts at UCLA ACM Studio. You build your zoo on a floating island by playing cards from your hand, one week at a time. We are aiming for a Steam release in January 2027.',
     status: 'In development, Steam release planned for January 2027',
@@ -361,6 +367,7 @@ export const projects: Project[] = [
     id: 'one-tap-cook',
     title: 'One Tap Cook',
     tagline: 'A broke college student becomes a chef using only the spacebar.',
+    genre: 'Rhythm',
     description:
       'A rhythm game made for the ACM Studio Jam 2025 by a team of five: art by Emma, writing and level design by Iva, music by Daniel, and programming by Luke and me. Every cooking step is played with one key, in time with the music. Playable in the browser.',
     status: 'Released, playable in the browser',

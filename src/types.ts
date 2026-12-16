@@ -70,7 +70,9 @@ export interface Project {
   id: string
   title: string
   tagline: string
-  /** Long-form copy shown when the card is expanded. */
+  /** One-word genre / kind shown under the title on a cover card, itch.io style. */
+  genre?: string
+  /** Long-form copy shown on the project's own page. */
   description: string
   track: Track[]
   tags: string[]

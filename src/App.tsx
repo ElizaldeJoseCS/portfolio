@@ -4,10 +4,12 @@ import { GamesPage } from '@/pages/GamesPage'
 import { AboutPage } from '@/pages/AboutPage'
 import { OtherPage } from '@/pages/OtherPage'
 import { ResumePage } from '@/pages/ResumePage'
+import { ProjectPage } from '@/pages/ProjectPage'
 import { NotFoundPage } from '@/pages/NotFoundPage'
 
 /**
- * Four pages. Games is the index route: there is no separate home page.
+ * Four pages, plus one per game (/games/:id) and per software project
+ * (/other/:id). Games is the index route: there is no separate home page.
  *
  * The old paths from the previous version of the site redirect to where their
  * content lives now, so links already out in the world keep working. The hosts
@@ -30,6 +32,8 @@ export default function App() {
           <Route path="about" element={<AboutPage />} />
           <Route path="other" element={<OtherPage />} />
           <Route path="resume" element={<ResumePage />} />
+          <Route path="games/:id" element={<ProjectPage kind="games" />} />
+          <Route path="other/:id" element={<ProjectPage kind="other" />} />
 
           <Route path="games" element={<Navigate to="/" replace />} />
           <Route path="projects" element={<Navigate to="/other" replace />} />

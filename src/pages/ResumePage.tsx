@@ -19,7 +19,7 @@ export function ResumePage() {
   return (
     <>
       <SectionHeading level="h1" lead="Pick the version that fits the role.">
-        Resume
+        resume
       </SectionHeading>
 
       {current && (
