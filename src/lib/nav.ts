@@ -24,7 +24,7 @@ export const PAGES: NavPage[] = [
     label: 'Games',
     title: 'Jose Elizalde — Game Developer',
     description:
-      'Games by Jose Elizalde: Jump the Gun, Cloudy Critters, Shellscape and One Tap Cook. Unity, C# and gameplay programming.',
+      'Games by Jose Elizalde: Jump the Gun, Cloudy Critters, Shellscape, One Tap Cook, Smithing Game and Sunshine and Rainbows. Unity, C# and gameplay programming.',
   },
   {
     path: '/other',

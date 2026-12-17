@@ -75,6 +75,12 @@ function supportsZoom() {
   return zoomIsHonoured
 }
 
+const toolbarButton = cn(
+  'my-1.5 inline-flex min-h-[34px] shrink-0 items-center rounded-md border border-line px-3 text-xs font-medium',
+  'bg-surfaceAlt text-fg/80 transition-colors hover:border-accent/60 hover:text-accent',
+  'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent',
+)
+
 export function ProjectEmbed({ media, title }: { media: ProjectMedia; title: string }) {
   const [running, setRunning] = useState(false)
 
@@ -142,6 +148,16 @@ export function ProjectEmbed({ media, title }: { media: ProjectMedia; title: str
     still ours to scale, and the build fits any screen — including one smaller
     than its own canvas.
   */
+  /*
+    Stopping unmounts the iframe, which is the only thing that really ends a
+    WebGL build: its audio, its frame loop and its memory all go with it.
+  */
+  const stop = useCallback(() => {
+    if (document.fullscreenElement) void document.exitFullscreen().catch(() => {})
+    setFit(null)
+    setRunning(false)
+  }, [])
+
   const toggleFullscreen = useCallback(() => {
     if (document.fullscreenElement) {
       void document.exitFullscreen().catch(() => {})
@@ -171,6 +187,7 @@ export function ProjectEmbed({ media, title }: { media: ProjectMedia; title: str
         <button
           type="button"
           onClick={() => setRunning(true)}
+          aria-label={label}
           className={cn(
             'group absolute inset-0 flex flex-col items-center justify-center gap-3',
             'transition-colors hover:bg-bg/30 focus-visible:outline-none',
@@ -182,16 +199,6 @@ export function ProjectEmbed({ media, title }: { media: ProjectMedia; title: str
             className="flex h-16 w-16 items-center justify-center rounded-full bg-accent pl-1 text-2xl text-bg shadow-lg shadow-black/40 transition-transform group-hover:scale-105"
           >
             ▶
-          </span>
-          {/* Scrimmed, because the poster underneath is cover art with its own
-              type on it and the label has to stay readable over anything. */}
-          <span className="flex max-w-[26rem] flex-col items-center gap-1 rounded-lg bg-bg/75 px-4 py-3 backdrop-blur-sm">
-            <span className="font-display text-base font-bold text-fg">{label}</span>
-            {/* Say the cost out loud rather than starting a large download silently. */}
-            <span className="text-center text-xs leading-relaxed text-muted">
-              Loads the real build from itch.io — a few megabytes, so it is only fetched once you
-              press play.
-            </span>
           </span>
         </button>
       </div>
@@ -264,17 +271,14 @@ export function ProjectEmbed({ media, title }: { media: ProjectMedia; title: str
         <span className="truncate text-xs text-muted">
           Running from itch.io — click in to give it the keyboard.
         </span>
-        <button
-          type="button"
-          onClick={toggleFullscreen}
-          className={cn(
-            'my-1.5 inline-flex min-h-[34px] shrink-0 items-center rounded-md border border-line px-3 text-xs font-medium',
-            'bg-surfaceAlt text-fg/80 transition-colors hover:border-accent/60 hover:text-accent',
-            'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent',
-          )}
-        >
-          {fullscreen ? 'Exit fullscreen' : 'Fullscreen'}
-        </button>
+        <div className="flex shrink-0 gap-2">
+          <button type="button" onClick={toggleFullscreen} className={toolbarButton}>
+            {fullscreen ? 'Exit fullscreen' : 'Fullscreen'}
+          </button>
+          <button type="button" onClick={stop} className={toolbarButton}>
+            ■ Stop playing
+          </button>
+        </div>
       </div>
     </div>
   )

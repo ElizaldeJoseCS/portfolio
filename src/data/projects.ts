@@ -396,6 +396,140 @@ export const projects: Project[] = [
     ],
     featured: false,
   },
+  {
+    id: 'sunshine-and-rainbows',
+    title: 'Sunshine and Rainbows',
+    tagline: 'Play as a cute axolotl plushie, bonk piñatas and find your way through hedge mazes.',
+    genre: 'Action',
+    description:
+      'A 3D game made for the ACM Studio Jam 2026 with a team of five. You play as an axolotl plushie bouncing through a sunny world full of rainbows, smashing piñatas and booping other plushies to get through a series of mazes. The day is beautiful and nothing is wrong at all. Download it for Windows on itch.io.',
+    status: 'Released, Windows download on itch.io',
+    details: [
+      {
+        heading: 'Controls',
+        bullets: ['WASD: move', 'Left click: attack'],
+      },
+      {
+        heading: 'My Part',
+        bullets: [
+          'Made 3D models and textures in Blender.',
+          'Did the sound design and put the sound effects into the game.',
+          'Built some of the gameplay logic with Blueprints.',
+        ],
+      },
+    ],
+    track: ['game'],
+    tags: ['Game Jam', '3D', 'Team of 5'],
+    techStack: ['Unreal Engine 5', 'Blueprints', 'Blender'],
+    role: '3D Artist, Sound Design',
+    year: '2026',
+    links: [
+      { label: 'Download on itch.io', url: 'https://destroh3.itch.io/sunshine-and-rainbows' },
+    ],
+    media: [
+      {
+        type: 'image',
+        src: '/assets/sunshine-cover.webp',
+        alt: 'The axolotl plushie swinging a lollipop at a pink piñata, which bursts into confetti',
+      },
+      /*
+        Gameplay captures, re-encoded to 960 wide (the five went from 100MB to
+        20MB). The bonk clip had an AMD driver popup in the top-right for
+        2.3 to 6.1 seconds; it was painted out with ffmpeg's delogo.
+      */
+      {
+        type: 'video',
+        src: '/assets/sunshine-bonk.mp4',
+        poster: '/assets/sunshine-bonk.jpg',
+        alt: 'Bonking piñatas, which burst into confetti',
+      },
+      {
+        type: 'video',
+        src: '/assets/sunshine-boop.mp4',
+        poster: '/assets/sunshine-boop.jpg',
+        alt: 'Running through a hedge maze to boop a plushie',
+      },
+      {
+        type: 'video',
+        src: '/assets/sunshine-rainbows.mp4',
+        poster: '/assets/sunshine-rainbows.jpg',
+        alt: 'Dodging rainbows in a hedge corridor',
+      },
+      {
+        type: 'video',
+        src: '/assets/sunshine-smash.mp4',
+        poster: '/assets/sunshine-smash.jpg',
+        alt: 'Smashing a field full of piñatas',
+      },
+      {
+        type: 'video',
+        src: '/assets/sunshine-cutscene.mp4',
+        poster: '/assets/sunshine-cutscene.jpg',
+        alt: 'The ending cutscene, where the cheerful world turns out not to be what it seemed',
+      },
+    ],
+    featured: true,
+  },
+  {
+    id: 'smithing-game',
+    title: 'Smithing Game',
+    tagline: 'Hammer a glowing ingot into whatever the last players asked for.',
+    genre: 'Simulation',
+    description:
+      'A game made for Ludum Dare 60 (theme: "Old Tech") with a team of five. You get a metal ingot and have to hammer and cut it into the shape on the prompt. The prompts come from earlier players: when you finish, you leave a suggestion for someone else, and those are stored in a Supabase database. Playable in the browser.',
+    status: 'Released, playable in the browser',
+    details: [
+      {
+        heading: 'Controls',
+        bullets: [
+          'WASD: move',
+          'Left click: hammer (hold for more power)',
+          'Hold R: rotate the ingot, F: reset rotation',
+          'Q: shears, X or right click: change cutting direction',
+          'Backspace: reset the ingot',
+        ],
+      },
+      {
+        heading: 'My Part',
+        bullets: [
+          'Programmed the core gameplay: swinging the hammer and how hard it hits.',
+          'Built the deformation that lets the ingot change shape where you hit it.',
+          'Wrote the metal ingot shader.',
+        ],
+      },
+    ],
+    track: ['game'],
+    tags: ['Game Jam', 'Ludum Dare 60', 'Team of 5'],
+    techStack: ['Unity', 'C#', 'Shaders', 'Supabase'],
+    role: 'Gameplay Programmer',
+    year: '2026',
+    links: [
+      { label: 'Play on itch.io', url: 'https://0megq.itch.io/smithing-game' },
+      { label: 'Ludum Dare page', url: 'https://ldjam.com/events/ludum-dare/60/smithing-game' },
+    ],
+    media: [
+      {
+        type: 'embed',
+        src: 'https://itch.io/embed-upload/19891925?color=12101c',
+        poster: '/assets/smithing-cover.webp',
+        alt: 'Smithing Game, playable in the browser',
+        action: 'Play Smithing Game',
+        /*
+          The build pins its canvas at 1920 x 1080 CSS px (centred, top-aligned),
+          and itch's wrapper adds a 1px border and a 20px footer: 1922 x 1101.
+          Anything smaller crops the menu off the bottom.
+        */
+        embedWidth: 1922,
+        embedHeight: 1101,
+      },
+      {
+        type: 'image',
+        src: '/assets/smithing-cover.webp',
+        alt: 'Smithing Game title art: a small gold horse forged on an anvil',
+      },
+    ],
+    featured: false,
+  },
 ]
 
 const byOrder = (ids: string[]) =>
@@ -411,6 +545,8 @@ export const games: Project[] = byOrder([
   'cloudy-critters',
   'shellscape',
   'one-tap-cook',
+  'smithing-game',
+  'sunshine-and-rainbows',
 ])
 
 /** Software projects on the Other page, in this order. */
